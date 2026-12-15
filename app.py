@@ -9,7 +9,7 @@ import uuid
 from collections import Counter
 from datetime import date, timedelta
 
-from flask import Flask, abort, redirect, render_template_string, request, send_from_directory, url_for
+from flask import Flask, abort, redirect, render_template_string, request, send_from_directory, session, url_for
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 OLD_FILE = os.path.join(BASE, "expenses.json")
@@ -19,6 +19,46 @@ CATEGORIES = ["Food", "Travel", "Shopping", "Home", "Other"]
 ALLOWED = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".pdf"}
 
 app = Flask(__name__)
+app.secret_key = os.urandom(24)
+users = {}
+
+@app.route("/signup", methods=["GET", "POST"])
+def signup():
+    if request.method == "POST":
+        email = request.form["email"]
+        password = request.form["password"]
+        users[email] = password
+        session["user"] = email
+        return redirect("/")
+    return render_template_string(
+        '<form method="POST"><input type="email" name="email" '
+        'placeholder="Email" required><input type="password" '
+        'name="password" placeholder="Password" required>'
+        '<button type="submit">Sign Up</button></form>'
+    )
+@app.route(
+    "/login", methods=["GET", "POST"]
+)
+def login():
+  if request.method == "POST":
+    email = request.form["email"]
+    password = request.form["password"]
+    if users.get(email) == password:
+      session["user"] = email
+      return redirect("/")
+  return render_template_string(
+      '<form method="POST"><input type="email" name="email" '
+      'placeholder="Email" required><input type="password" '
+      'name="password" placeholder="Password" required>'
+      '<button type="submit">Log In</button></form>'
+  )
+
+@app.route(
+    "/logout"
+)
+def logout():
+  session.pop("user", None)
+  return redirect("/")
 
 
 def save(data):
