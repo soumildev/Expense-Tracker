@@ -23,11 +23,13 @@ Then open `http://127.0.0.1:5000` and create an account.
 - **Views:** All, Week, Month, or pick any date.
 - **Heatmap:** the last 20 weeks. Tap a square to see that day's total.
 - **Grid:** switch between swiping and a grid.
-- **Theme:** tap 🌓 for light or dark.
+- **Theme:** use the switch for light or dark.
+- **This month:** spending by category.
+- **About:** tap About or the title to see what the app does and how data is handled.
 
 ## Import
 
-Tap **Import** to add many payments at once. You choose which ones to save,
+Tap **Import PDF** or **Import photo** to add many payments at once. You choose which ones to save,
 and likely duplicates are marked.
 
 - **PDF statements** are read by the app itself, including password-protected
