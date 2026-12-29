@@ -47,10 +47,23 @@ class AppTests(unittest.TestCase):
         for url in ("/about", "/import?type=pdf", "/import?type=photo"):
             self.assertEqual(client.get(url).status_code, 200)
         home = client.get("/").data
-        for text in (b"Import PDF", b"Import photo", b"Log out", b"About"):
+        for text in (b"Import PDF", b"Import Photo", b"Log out", b"About"):
             self.assertIn(text, home)
         client.get("/logout")
         self.assertEqual(client.get("/").status_code, 302)
+
+    def test_budget_and_nav_pages(self):
+        client = signed_up("f@x.com")
+        client.post("/budget", data={"budget": "1000"})
+        add(client, "Today")
+        client.post("/add", data={"item": "Rent", "amount": "900", "category": "Home",
+                                  "date": tracker.date.today().isoformat()})
+        self.assertIn(b"Monthly budget", client.get("/").data)
+        self.assertIn(b"Careful", client.get("/alerts").data)
+        self.assertIn(b"Rent", client.get("/search?q=ren").data)
+        for url in ("/bills", "/account"):
+            self.assertEqual(client.get(url).status_code, 200)
+        self.assertEqual(client.post("/budget", data={"budget": "nan"}).status_code, 400)
 
 
 if __name__ == "__main__":
