@@ -41,6 +41,17 @@ class AppTests(unittest.TestCase):
         client.post("/login", data={"email": "d@x.com", "password": "secret1"})
         self.assertEqual(client.get("/").status_code, 200)
 
+    def test_pages_and_buttons(self):
+        client = signed_up("e@x.com")
+        add(client, "Dosa")
+        for url in ("/about", "/import?type=pdf", "/import?type=photo"):
+            self.assertEqual(client.get(url).status_code, 200)
+        home = client.get("/").data
+        for text in (b"Import PDF", b"Import photo", b"Log out", b"About"):
+            self.assertIn(text, home)
+        client.get("/logout")
+        self.assertEqual(client.get("/").status_code, 302)
+
 
 if __name__ == "__main__":
     unittest.main()
