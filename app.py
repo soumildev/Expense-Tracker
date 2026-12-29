@@ -9,70 +9,127 @@ import uuid
 from collections import Counter
 from datetime import date, timedelta
 
-from flask import Flask, abort, redirect, render_template_string, request, send_from_directory, session, url_for
+from flask import Flask, abort, g, redirect, render_template_string, request, send_from_directory, session, url_for
+from werkzeug.security import check_password_hash, generate_password_hash
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-OLD_FILE = os.path.join(BASE, "expenses.json")
-FILE = os.path.join(BASE, "expenses_v2.json")
-BILLS = os.path.join(BASE, "bills")
+DATA = os.environ.get("DATA_DIR") or os.path.join(BASE, "data")
 CATEGORIES = ["Food", "Travel", "Shopping", "Home", "Other"]
 ALLOWED = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".pdf"}
 
+def secret_key():
+    """Keep the same key between restarts so people stay logged in."""
+    if os.environ.get("SECRET_KEY"):
+        return os.environ["SECRET_KEY"]
+    os.makedirs(DATA, exist_ok=True)
+    path = os.path.join(DATA, "secret_key.txt")
+    if not os.path.exists(path):
+        with open(path, "w") as f:
+            f.write(uuid.uuid4().hex + uuid.uuid4().hex)
+    with open(path) as f:
+        return f.read()
+
+
 app = Flask(__name__)
-app.secret_key = os.urandom(24)
-users = {}
+app.secret_key = secret_key()
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
+
+def users_file():
+    return os.path.join(DATA, "users.json")
+
+
+def load_users():
+    if os.path.exists(users_file()):
+        with open(users_file()) as f:
+            return json.load(f)
+    return {}
+
+
+def user_path(name):
+    """Every account has its own folder."""
+    return os.path.join(DATA, g.user, name)
+
+
+def adopt_old_files(folder):
+    """The first account takes over data saved before logins existed."""
+    for name in ("expenses.json", "expenses_v2.json", "bills", "gemini_key.txt"):
+        old = os.path.join(BASE, name)
+        if os.path.exists(old):
+            os.rename(old, os.path.join(folder, name))
+
+
+@app.before_request
+def require_login():
+    if request.endpoint in ("signup", "login"):
+        return None
+    user = load_users().get(session.get("user", ""))
+    if not user:
+        return redirect(url_for("login"))
+    g.user = user["id"]
+    return None
+
 
 @app.route("/signup", methods=["GET", "POST"])
 def signup():
+    error = ""
     if request.method == "POST":
-        email = request.form["email"]
-        password = request.form["password"]
-        users[email] = password
-        session["user"] = email
-        return redirect("/")
-    return render_template_string(
-        '<form method="POST"><input type="email" name="email" '
-        'placeholder="Email" required><input type="password" '
-        'name="password" placeholder="Password" required>'
-        '<button type="submit">Sign Up</button></form>'
-    )
-@app.route(
-    "/login", methods=["GET", "POST"]
-)
-def login():
-  if request.method == "POST":
-    email = request.form["email"]
-    password = request.form["password"]
-    if users.get(email) == password:
-      session["user"] = email
-      return redirect("/")
-  return render_template_string(
-      '<form method="POST"><input type="email" name="email" '
-      'placeholder="Email" required><input type="password" '
-      'name="password" placeholder="Password" required>'
-      '<button type="submit">Log In</button></form>'
-  )
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+        users = load_users()
+        if "@" not in email or len(password) < 6:
+            error = "Enter an email and a password of at least 6 characters."
+        elif email in users:
+            error = "That email already has an account. Log in instead."
+        else:
+            uid = uuid.uuid4().hex
+            folder = os.path.join(DATA, uid)
+            os.makedirs(folder, exist_ok=True)
+            if not users:
+                adopt_old_files(folder)
+            users[email] = {"id": uid, "password": generate_password_hash(password, method="pbkdf2:sha256")}
+            with open(users_file(), "w") as f:
+                json.dump(users, f, indent=1)
+            session["user"] = email
+            return redirect("/")
+    return render_template_string(AUTH_PAGE, title="Sign up", error=error,
+                                  other="/login", other_text="I already have an account")
 
-@app.route(
-    "/logout"
-)
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    error = ""
+    if request.method == "POST":
+        email = request.form.get("email", "").strip().lower()
+        user = load_users().get(email)
+        if user and check_password_hash(user["password"], request.form.get("password", "")):
+            session["user"] = email
+            return redirect("/")
+        error = "Wrong email or password."
+    return render_template_string(AUTH_PAGE, title="Log in", error=error,
+                                  other="/signup", other_text="Create an account")
+
+
+@app.route("/logout")
 def logout():
-  session.pop("user", None)
-  return redirect("/")
+    session.pop("user", None)
+    return redirect("/login")
 
 
 def save(data):
-    with open(FILE, "w") as f:
+    with open(user_path("expenses_v2.json"), "w") as f:
         json.dump(data, f, indent=1)
 
 
 def load():
-    if os.path.exists(FILE):
-        with open(FILE) as f:
+    path = user_path("expenses_v2.json")
+    if os.path.exists(path):
+        with open(path) as f:
             return json.load(f)
     data = []
-    if os.path.exists(OLD_FILE):  # copy old entries once
-        with open(OLD_FILE) as f:
+    old = user_path("expenses.json")
+    if os.path.exists(old):  # copy old entries once
+        with open(old) as f:
             for item, amount in json.load(f):
                 data.append({"id": uuid.uuid4().hex, "item": item, "amount": amount,
                              "date": date.today().isoformat(), "category": "Other", "bill": ""})
@@ -80,10 +137,18 @@ def load():
     return data
 
 
+def money(value):
+    """A positive, real number; anything else raises ValueError."""
+    amount = float(value)
+    if not math.isfinite(amount) or amount <= 0:
+        raise ValueError("bad amount")
+    return amount
+
+
 def read_form(entry):
     entry["item"] = request.form.get("item", "").strip()
     try:
-        entry["amount"] = float(request.form.get("amount", ""))
+        entry["amount"] = money(request.form.get("amount", ""))
         entry["date"] = date.fromisoformat(request.form.get("date", "")).isoformat()
     except ValueError:
         abort(400, "Check the amount and date.")
@@ -95,16 +160,16 @@ def read_form(entry):
         ext = os.path.splitext(bill.filename)[1].lower()
         if ext not in ALLOWED:
             abort(400, "Only photos or PDF files.")
-        os.makedirs(BILLS, exist_ok=True)
+        os.makedirs(user_path("bills"), exist_ok=True)
         name = uuid.uuid4().hex + ext
-        bill.save(os.path.join(BILLS, name))
+        bill.save(os.path.join(user_path("bills"), name))
         remove_bill(entry)
         entry["bill"] = name
 
 
 def remove_bill(entry):
     if entry.get("bill"):
-        path = os.path.join(BILLS, entry["bill"])
+        path = os.path.join(user_path("bills"), entry["bill"])
         if os.path.exists(path):
             os.remove(path)
 
@@ -140,6 +205,20 @@ try{if(localStorage.getItem("theme")=="dark")document.documentElement.classList.
 function toggleTheme(){var d=document.documentElement.classList.toggle("dark");
 try{localStorage.setItem("theme",d?"dark":"light")}catch(e){}}
 </script>
+"""
+
+AUTH_PAGE = """
+<!doctype html>
+<title>{{ title }}</title>
+""" + THEME + """
+<h2>{{ title }}</h2>
+<p style="color:var(--accent)">{{ error }}</p>
+<form class="box" method="post">
+  <input type="email" name="email" placeholder="Email" required>
+  <input type="password" name="password" placeholder="Password" required>
+  <button class="primary">{{ title }}</button>
+</form>
+<p><a href="{{ other }}">{{ other_text }}</a></p>
 """
 
 PAGE = """
@@ -190,7 +269,7 @@ background:#b98a55;border-radius:4px}
 
 <div class="top">
   <b>Expense Tracker</b>
-  <span><a href="/import">📄 Import</a> <button type="button" onclick="toggleTheme()">🌓</button></span>
+  <span><a href="/logout">Log out</a> · <a href="/import">📄 Import</a> <button type="button" onclick="toggleTheme()">🌓</button></span>
 </div>
 
 <div class="muted" style="margin-top:20px">{{ label }}</div>
@@ -345,7 +424,7 @@ def delete(key):
 
 @app.route("/bill/<name>")
 def bill(name):
-    return send_from_directory(BILLS, name)
+    return send_from_directory(user_path("bills"), name)
 
 
 MONEY = re.compile(r"(?:₹|Rs\.?|INR)\s*([\d,]+(?:\.\d{1,2})?)")
@@ -423,7 +502,6 @@ def find_payments(text):
     return rows
 
 
-KEY_FILE = os.path.join(BASE, "gemini_key.txt")
 MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]  # second is the backup
 IMAGE_TYPES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
                ".webp": "image/webp", ".heic": "image/heic"}
@@ -433,9 +511,13 @@ PROMPT = ("List the money SPENT shown in this image (passbook, bank or UPI scree
           "if not shown), item (short name), amount (number).")
 
 
+def key_file():
+    return user_path("gemini_key.txt")
+
+
 def read_key():
-    if os.path.exists(KEY_FILE):
-        with open(KEY_FILE) as f:
+    if os.path.exists(key_file()):
+        with open(key_file()) as f:
             return f.read().strip()
     return ""
 
@@ -491,7 +573,7 @@ IMPORT_PAGE = """
   {% if not has_key %}
   <input type="password" name="key" placeholder="Gemini API key (only for photos, once)">
   {% endif %}
-  <p class="muted">PDFs are read on your phone. Photos are sent to Google Gemini,
+  <p class="muted">PDFs are read by this app. Photos are sent to Google Gemini,
   so crop out names, account numbers and balances.</p>
   <button class="primary">Read file</button>
 </form>
@@ -535,7 +617,7 @@ def import_pdf():
             elif ext in IMAGE_TYPES:
                 new_key = request.form.get("key", "").strip()
                 if new_key:
-                    with open(KEY_FILE, "w") as f:
+                    with open(key_file(), "w") as f:
                         f.write(new_key)
                 if read_key():
                     rows = read_image(upload.read(), IMAGE_TYPES[ext], read_key())
@@ -547,8 +629,8 @@ def import_pdf():
                 error = "No payments found in this file."
         except Exception as problem:
             error = f"Could not read the file: {problem}"
-            if "Gemini error" in error and os.path.exists(KEY_FILE) and "API key" in error:
-                os.remove(KEY_FILE)  # wrong key: ask again
+            if "Gemini error" in error and os.path.exists(key_file()) and "API key" in error:
+                os.remove(key_file())  # wrong key: ask again
     saved = Counter((e["date"], round(e["amount"], 2)) for e in load())
     for row in rows:
         key = (row["date"], round(row["amount"], 2))
@@ -564,9 +646,15 @@ def confirm_import():
     form = request.form
     for i in range(int(form.get("count", 0))):
         if f"pick{i}" in form:
-            data.append({"id": uuid.uuid4().hex, "item": form[f"item{i}"].strip() or "Payment",
-                         "amount": float(form[f"amount{i}"]), "date": form[f"date{i}"],
-                         "category": form[f"category{i}"], "bill": ""})
+            category = form.get(f"category{i}")
+            try:
+                amount = money(form.get(f"amount{i}", ""))
+                day = date.fromisoformat(form.get(f"date{i}", "")).isoformat()
+            except ValueError:
+                continue
+            data.append({"id": uuid.uuid4().hex, "item": form.get(f"item{i}", "").strip() or "Payment",
+                         "amount": amount, "date": day,
+                         "category": category if category in CATEGORIES else "Other", "bill": ""})
     save(data)
     return redirect("/")
 
