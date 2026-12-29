@@ -25,6 +25,8 @@ Then open `http://127.0.0.1:5000` and create an account.
 - **Grid:** switch between swiping and a grid.
 - **Theme:** use the switch for light or dark.
 - **This month:** spending by category.
+- **Monthly budget:** tap the total card to set it. A bar shows how much is used.
+- **Bottom bar:** home, saved bills, search, budget alerts and account.
 - **About:** tap About or the title to see what the app does and how data is handled.
 
 ## Import
