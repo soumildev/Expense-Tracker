@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Recurring · {{ app_name }}{% endblock %}
+{% block content %}
+<a class="back" href="/account">← Account</a>
+<h2>Recurring</h2>
+<p class="muted small">Rent, subscriptions, salary… Add them once. Due entries are added to your
+history when you open the home page.</p>
+
+{% for r in rules %}
+<div class="row">
+  <div>
+    <b class="{{ 'pos' if r.kind == 'income' }}">{{ '+' if r.kind == 'income' }}{{ r.amount|money }}</b> · {{ r.item }}
+    <div class="muted small">
+      {{ r.category }} · {{ "income" if r.kind == "income" else "expense" }} ·
+      {{ freqs.get(r.freq, r.freq) }} · next {{ r.next }}{% if not r.get("active", True) %} · paused{% endif %}
+    </div>
+  </div>
+  <div class="right small">
+    <form method="post" action="/recurring/{{ r.id }}/toggle">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button class="pill mini">{{ "Resume" if not r.get("active", True) else "Pause" }}</button>
+    </form>
+    <form method="post" action="/recurring/{{ r.id }}/delete" onsubmit="return confirm('Remove this recurring payment? Old entries stay.')">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button class="link-btn">Remove</button>
+    </form>
+  </div>
+</div>
+{% else %}
+<p class="muted">No recurring payments yet. Add one below.</p>
+{% endfor %}
+
+<details class="form-card" open>
+<summary>Add recurring payment</summary>
+<form class="box" method="post" action="/recurring">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <div class="seg kind" role="radiogroup" aria-label="Type">
+    <label><input type="radio" name="kind" value="expense" checked><span>Expense</span></label>
+    <label><input type="radio" name="kind" value="income"><span>Income</span></label>
+  </div>
+  <label for="r-item">Name</label>
+  <input id="r-item" name="item" placeholder="Rent, Netflix, Salary…" required maxlength="80">
+  <div class="pair">
+    <div>
+      <label for="r-amount">Amount ({{ cur }})</label>
+      <input id="r-amount" name="amount" type="number" step="0.01" min="0.01" required inputmode="decimal">
+    </div>
+    <div>
+      <label for="r-next">First / next date</label>
+      <input id="r-next" name="next" type="date" value="{{ today }}" required>
+    </div>
+  </div>
+  <div class="pair">
+    <div>
+      <label for="r-cat">Category</label>
+      <select id="r-cat" name="category">
+        {% for c in nav_categories %}<option {{ "selected" if c == "Other" }}>{{ c }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="r-freq">Repeats</label>
+      <select id="r-freq" name="freq">
+        {% for key, label in freqs.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+  </div>
+  <button class="primary">Save recurring payment</button>
+</form>
+</details>
+{% endblock %}

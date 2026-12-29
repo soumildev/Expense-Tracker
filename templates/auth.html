@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · {{ app_name }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{{ "Welcome back" if title == "Log in" else "Start tracking" }}</h1>
+  <p class="muted">Small spends add up. See where your money goes.</p>
+</section>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form class="box auth" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label for="email">Email</label>
+  <input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+  <label for="password">Password</label>
+  <input id="password" type="password" name="password" required minlength="6"
+         placeholder="{{ 'At least 6 characters' if title == 'Sign up' else 'Your password' }}"
+         autocomplete="{{ 'new-password' if title == 'Sign up' else 'current-password' }}">
+  <button class="primary">{{ title }}</button>
+</form>
+<p class="center muted"><a href="{{ other }}">{{ other_text }}</a></p>
+{% endblock %}

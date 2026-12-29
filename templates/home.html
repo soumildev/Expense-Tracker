@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block title %}Home · {{ app_name }}{% endblock %}
+{% block content %}
+<div class="imports">
+  <a class="pill glow" href="/import?type=pdf">{{ icons.pdf }}<span>Import PDF</span></a>
+  <a class="pill glow" href="/import?type=photo">{{ icons.photo }}<span>Import Photo</span></a>
+</div>
+<div class="top small-links">
+  <a href="/about">{{ icons.info }}<span>About</span></a>
+  <a href="/logout">{{ icons.logout }}<span>Log out</span></a>
+</div>
+
+<details id="budget" {{ "open" if request.args.get("budget") }}>
+<summary class="card total-card">
+  <div class="muted caps">{{ label }}</div>
+  <h1 id="total" data-total="{{ total }}">{{ total|money }}</h1>
+  {% if received > 0 %}
+  <div class="income-line">Received <b>{{ received|money }}</b> · Balance <b class="{{ 'pos' if received >= total }}">{{ (received - total)|money }}</b></div>
+  {% endif %}
+  <div class="track"><div class="{{ 'over' if budget and spent_month > budget }}" style="width:{{ [used, 100]|min }}%"></div></div>
+  <div class="muted small">
+    {% if budget %}Monthly budget {{ budget|money }} · {{ spent_month|money }} spent this month ({{ used }}% used){% else %}Tap to set a monthly budget{% endif %}
+  </div>
+</summary>
+<form class="box" method="post" action="/budget">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label for="budget-input">Monthly budget ({{ cur }}). Leave empty to remove.</label>
+  <input id="budget-input" name="budget" type="number" step="0.01" min="0" value="{{ budget or '' }}" placeholder="10000" inputmode="decimal">
+  <details class="sub">
+    <summary>Category budgets (optional)</summary>
+    <div class="cat-grid">
+      {% for c in nav_categories %}
+      <div>
+        <label for="cat-{{ loop.index }}">{{ c }}</label>
+        <input id="cat-{{ loop.index }}" name="cat_{{ c }}" type="number" step="0.01" min="0" value="{{ cat_limits.get(c) or '' }}" placeholder="No limit" inputmode="decimal">
+      </div>
+      {% endfor %}
+    </div>
+  </details>
+  <button class="primary">Save budget</button>
+</form>
+</details>
+
+<details id="form" class="form-card" {{ "open" if edit }}>
+<summary>{{ "Edit entry" if edit else "Add expense or income" }}</summary>
+<form class="box" method="post" enctype="multipart/form-data"
+      action="{{ url_for('edit_entry', key=edit.id) if edit else url_for('add') }}">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="next" value="{{ next_url }}">
+  <div class="seg kind" role="radiogroup" aria-label="Type">
+    <label><input type="radio" name="kind" value="expense" {{ "checked" if not edit or edit.kind == "expense" }}><span>Expense</span></label>
+    <label><input type="radio" name="kind" value="income" {{ "checked" if edit and edit.kind == "income" }}><span>Income</span></label>
+  </div>
+  <label for="item">What was it for?</label>
+  <input id="item" name="item" placeholder="Lunch, cab, salary…" required maxlength="80" value="{{ edit.item if edit }}">
+  <div class="pair">
+    <div>
+      <label for="amount">Amount ({{ cur }})</label>
+      <input id="amount" name="amount" type="number" step="0.01" min="0.01" placeholder="250" inputmode="decimal" required value="{{ edit.amount if edit }}">
+    </div>
+    <div>
+      <label for="date">Date</label>
+      <input id="date" name="date" type="date" required value="{{ edit.date if edit else today }}">
+    </div>
+  </div>
+  <label for="category">Category</label>
+  <select id="category" name="category">
+    {% for c in nav_categories %}<option {{ "selected" if edit and edit.category == c }}>{{ c }}</option>{% endfor %}
+  </select>
+  <label for="bill">Bill (photo or PDF, optional)</label>
+  <input id="bill" name="bill" type="file" accept="image/*,application/pdf">
+  {% if edit and edit.bill %}
+  <label class="check"><input type="checkbox" name="remove_bill"> Remove the current bill</label>
+  {% endif %}
+  <button class="primary">{{ "Save changes" if edit else "Add entry" }}</button>
+  {% if edit %}<p class="center"><a href="/">Cancel</a></p>{% endif %}
+</form>
+</details>
+
+<div class="seg views" role="group" aria-label="Time range">
+  <a href="/" class="{{ 'on' if view == 'all' }}"{% if view == 'all' %} aria-current="true"{% endif %}>All</a>
+  <a href="/?view=week" class="{{ 'on' if view == 'week' }}"{% if view == 'week' %} aria-current="true"{% endif %}>Week</a>
+  <a href="/?view=month" class="{{ 'on' if view == 'month' }}"{% if view == 'month' %} aria-current="true"{% endif %}>Month</a>
+</div>
+
+<div class="top list-head">
+  <span class="muted small">{{ expenses|length }} {{ "entry" if expenses|length == 1 else "entries" }} · swipe →</span>
+  <button type="button" class="mini" onclick="toggleGrid()">▦ Grid</button>
+</div>
+<div class="rail" id="rail">
+{% for e in expenses %}
+  <div class="slip c-{{ e.category|slug }}{{ ' income' if e.kind == 'income' }}">
+    <small>{{ e.category|upper }} · {{ e.date }}</small>
+    <div class="amt">{{ '+' if e.kind == 'income' else '' }}{{ cur }}{{ e.amount|amount }}</div>
+    <b>{{ e.item }}</b>
+    <div class="acts">
+      {% if e.bill %}<a href="{{ url_for('bill', name=e.bill) }}" aria-label="Open bill for {{ e.item }}">📎 Bill</a>{% endif %}
+      <a href="{{ url_for('home', edit=e.id, view=view if view != 'all' else None, day=day if view == 'day' else None, _anchor='form') }}">✏️ Edit</a>
+      <form method="post" action="{{ url_for('delete', key=e.id) }}" onsubmit="return confirm('Delete this entry?')">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="next" value="{{ next_url }}">
+        <button aria-label="Delete {{ e.item }}">✕</button>
+      </form>
+    </div>
+  </div>
+{% else %}
+  <p class="muted empty">Nothing here yet. Add your first entry above.</p>
+{% endfor %}
+</div>
+
+<div class="box">
+  <details class="hint">
+    <summary><span><b>Last 20 weeks</b> <span class="muted">· Tap a square to see a day</span></span>{{ icons.info }}</summary>
+    <p class="muted">Each square is one day. Brighter means you spent more.</p>
+  </details>
+  <div class="wrap">
+    <div id="tip" role="status" aria-live="polite"></div>
+    <div class="heat" role="group" aria-label="Daily spending for the last 20 weeks">
+      {% for d in heat %}
+      <i class="l{{ d.level }}" role="button" tabindex="0" data-date="{{ d.date }}" data-total="{{ d.total }}"
+         aria-label="{{ d.date }}: {{ d.total|money }}" onclick="tip(this)"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tip(this)}"></i>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="legend muted">Less <i style="background:var(--h0)"></i><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i> More</div>
+  <form method="get" action="/">
+    <input type="hidden" name="view" value="day">
+    <label class="pick" for="day">{{ icons.calendar }}<span>{{ day or "Pick a day" }}</span> ▾
+      <input id="day" type="date" name="day" value="{{ day }}" onchange="this.form.submit()" aria-label="Show one day">
+    </label>
+  </form>
+</div>
+
+<div class="box">
+  <div class="muted caps">This month by category</div>
+  {% for s in summary %}
+  <div class="cat-row">
+    <div class="top"><span>{{ s.name }}</span><b>{{ s.amount|money }}</b></div>
+    <div class="meter"><span class="{{ 'bad' if s.over else 'warn' if s.near }}" style="width:{{ s.share }}%"></span></div>
+    {% if s.limit %}
+    <div class="muted small">
+      {% if s.over %}Over the {{ s.limit|money }} budget by {{ (s.amount - s.limit)|money }}
+      {% else %}{{ (s.limit - s.amount)|money }} left of {{ s.limit|money }}{% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% else %}
+  <p class="muted">Nothing spent yet this month.</p>
+  {% endfor %}
+</div>
+
+<div class="box">
+  <div class="muted caps">Last 6 months</div>
+  <div class="chart" role="img" aria-label="Spending and income for the last 6 months">
+    {% for b in trend %}
+    <div class="col" title="{{ b.label }}: spent {{ b.spent|money }}, received {{ b.income|money }}">
+      <div class="bars">
+        <span class="b-spend" style="--h:{{ b.spent_pct }}"></span>
+        <span class="b-income" style="--h:{{ b.income_pct }}"></span>
+      </div>
+      <span class="x">{{ b.label }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="legend muted"><i class="dot spend"></i> Spent <i class="dot income"></i> Received</div>
+  <p class="muted small center">Point at a bar to see the amounts.</p>
+</div>
+{% endblock %}

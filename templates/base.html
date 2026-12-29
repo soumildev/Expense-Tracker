@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb">
+<title>{% block title %}{{ app_name }}{% endblock %}</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%232563eb'/%3E%3Crect x='15' y='9' width='24' height='30' rx='4' fill='%23fff'/%3E%3Cpath d='M21 21l3 3 7-7' fill='none' stroke='%232563eb' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script>try{if(localStorage.getItem("theme")=="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+</head>
+<body data-cur="{{ cur }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="{{ '/' if logged_in else '/login' }}" aria-label="{{ app_name }} home">
+    <svg viewBox="0 0 48 48" width="50" height="50" aria-hidden="true"><rect width="48" height="48" rx="11" fill="var(--accent)" opacity=".25"/>
+      <rect x="13" y="9" width="26" height="30" rx="4" fill="var(--accent)"/><path d="M10 16h6M10 24h6M10 32h6" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M19 23l5-5 4 3 6-6M29 15h5v5" fill="none" stroke="#fff" stroke-width="2"/><text x="28" y="35" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">₹</text></svg>
+    <span>EXPENSE<br><em>TRACKER</em></span>
+  </a>
+  <button type="button" class="switch" onclick="toggleTheme(this)" aria-label="Switch light or dark theme" title="Light or dark"><span></span></button>
+</header>
+<main id="main">
+{% if note %}<div class="note" role="status">{{ note }}</div>{% endif %}
+{% block content %}{% endblock %}
+</main>
+{% if logged_in %}
+<nav class="nav" aria-label="Main">
+  {% for href, label, key, end in [('/', 'Home', 'home', 'home'), ('/bills', 'Bills', 'bills', 'saved_bills'), ('/search', 'Search', 'search', 'search_page'), ('/alerts', 'Alerts', 'bell', 'alerts'), ('/account', 'Account', 'user', 'account')] %}
+  <a href="{{ href }}" class="{{ 'on' if request.endpoint == end }}"{% if request.endpoint == end %} aria-current="page"{% endif %}>{{ icons[key] }}<span>{{ label }}</span></a>
+  {% endfor %}
+</nav>
+{% endif %}
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

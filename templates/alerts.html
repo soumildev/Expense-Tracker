@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Alerts · {{ app_name }}{% endblock %}
+{% block content %}
+<h2>Alerts</h2>
+<div class="box alert {{ level }}">
+  <span class="alert-dot"></span>
+  <p>{{ message }}</p>
+</div>
+{% if cat_rows %}
+<div class="box">
+  <div class="muted caps">Category budgets this month</div>
+  {% for r in cat_rows %}
+  <div class="cat-row">
+    <div class="top"><span>{{ r.name }}</span><b>{{ r.spent|money }} of {{ r.limit|money }}</b></div>
+    <div class="meter"><span class="{{ 'bad' if r.over else 'warn' if r.near }}" style="width:{{ [r.pct, 100]|min }}%"></span></div>
+    <div class="muted small">
+      {% if r.over %}Over by {{ (r.spent - r.limit)|money }}{% else %}{{ (r.limit - r.spent)|money }} left{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+<p class="center"><a class="pill" href="/?budget=1#budget">{{ icons.trend }} Set budgets</a></p>
+{% endblock %}

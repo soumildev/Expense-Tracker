@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · {{ app_name }}{% endblock %}
+{% block content %}
+<div class="box center">
+  <h1 class="big">{{ code }}</h1>
+  <p>{{ message }}</p>
+  <p><a class="pill" href="/">Go home</a></p>
+</div>
+{% endblock %}

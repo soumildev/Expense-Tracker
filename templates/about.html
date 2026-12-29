@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}About · {{ app_name }}{% endblock %}
+{% block content %}
+<h2>About {{ app_name }}</h2>
+<p>{{ app_name }} is a small, friendly expense tracker that runs in your browser. Add what you spend, see where the money goes, and set limits before the month runs out.</p>
+<div class="box">
+  <h3>What you can do</h3>
+  <ul class="list">
+    <li>Track expenses and income, with a bill photo or PDF</li>
+    <li>See totals for all time, this week, this month or one day</li>
+    <li>Set a monthly budget and limits for single categories</li>
+    <li>Add rent, bills or salary as recurring entries</li>
+    <li>See this month by category, a 20-week heatmap and a 6-month trend</li>
+    <li>Import payments from a PDF statement, a photo or a CSV / JSON backup</li>
+    <li>Export your data as CSV or JSON</li>
+    <li>Pick your currency, week start and light or dark theme</li>
+  </ul>
+</div>
+<div class="box">
+  <h3>Your data</h3>
+  <p>Each account has its own data, stored where the app runs. PDFs are read by the app.
+  Photos are sent to Google Gemini, using your own API key. You can remove the key from your
+  account page at any time.</p>
+</div>
+<div class="box">
+  <h3>Open source</h3>
+  <p>MIT License. <a href="https://github.com/soumildev/Expense-Tracker">View the code on GitHub</a></p>
+</div>
+<p class="center"><a href="/">← Back home</a></p>
+{% endblock %}

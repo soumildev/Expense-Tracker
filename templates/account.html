@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Account · {{ app_name }}{% endblock %}
+{% block content %}
+<h2>Account</h2>
+<div class="box profile">
+  <span class="avatar">{{ icons.user }}</span>
+  <div>
+    <b>{{ email }}</b>
+    <div class="muted small">{{ count }} entries saved</div>
+  </div>
+</div>
+
+<div class="box">
+  <h3>{{ icons.trend }} Budgets</h3>
+  <p class="muted small">Set a monthly limit, and limits for single categories if you like.</p>
+  <a class="pill" href="/?budget=1#budget">Edit budgets</a>
+</div>
+
+<div class="box">
+  <h3>{{ icons.repeat }} Recurring</h3>
+  <p class="muted small">{{ active_rules }} active · rent, bills, salary and more.</p>
+  <a class="pill" href="/recurring">Manage recurring</a>
+</div>
+
+<div class="box" id="categories">
+  <h3>{{ icons.tag }} Categories</h3>
+  <div class="chips">
+    {% for c in nav_categories %}<span class="chip">{{ c }}</span>{% endfor %}
+  </div>
+  {% if custom %}
+  <p class="muted small">Your own categories:</p>
+  {% for c in custom %}
+  <form method="post" action="/categories/delete" class="inline-row">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="name" value="{{ c }}">
+    <span>{{ c }}</span>
+    <button class="link-btn" aria-label="Remove category {{ c }}">Remove</button>
+  </form>
+  {% endfor %}
+  {% endif %}
+  <form method="post" action="/categories" class="inline-form">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input name="name" placeholder="New category, e.g. Pets" aria-label="New category name" maxlength="24" required>
+    <button class="primary slim">Add</button>
+  </form>
+</div>
+
+<div class="box">
+  <h3>{{ icons.calendar }} Preferences</h3>
+  <form method="post" action="/account/settings">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label for="currency">Currency</label>
+    <select id="currency" name="currency">
+      {% for code, label in currencies %}<option value="{{ code }}" {{ "selected" if code == cur }}>{{ label }}</option>{% endfor %}
+    </select>
+    <label for="week_start">Week starts on</label>
+    <select id="week_start" name="week_start">
+      <option value="0" {{ "selected" if week_start == 0 }}>Monday</option>
+      <option value="6" {{ "selected" if week_start == 6 }}>Sunday</option>
+    </select>
+    <button class="primary">Save preferences</button>
+  </form>
+</div>
+
+<div class="box" id="data">
+  <h3>{{ icons.download }} Data</h3>
+  <div class="imports">
+    <a class="pill" href="/export/csv">{{ icons.download }} Export CSV</a>
+    <a class="pill" href="/export/json">{{ icons.download }} Export JSON</a>
+  </div>
+  <form method="post" action="/import-data" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label for="datafile">Import a backup (CSV or JSON)</label>
+    <input id="datafile" type="file" name="file" accept=".csv,.json,text/csv,application/json" required>
+    <p class="muted small">Rows already in your history are skipped.</p>
+    <button class="primary">Import data</button>
+  </form>
+</div>
+
+<div class="box">
+  <h3>{{ icons.key }} Gemini API key</h3>
+  {% if has_key %}
+  <p class="muted small">A key is saved for reading photos of bills and statements.</p>
+  <form method="post" action="/account/gemini/remove">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button class="pill danger">Remove key</button>
+  </form>
+  {% else %}
+  <p class="muted small">No key saved. Add one on the Import Photo page, only if you want to read photos.</p>
+  {% endif %}
+</div>
+
+<div class="box">
+  <h3>{{ icons.lock }} Change password</h3>
+  <form method="post" action="/account/password">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label for="current">Current password</label>
+    <input id="current" type="password" name="current" autocomplete="current-password" required>
+    <label for="new">New password</label>
+    <input id="new" type="password" name="new" autocomplete="new-password" minlength="6" required>
+    <button class="primary">Change password</button>
+  </form>
+</div>
+
+<div class="box danger-zone">
+  <h3>{{ icons.trash }} Delete account</h3>
+  <p class="muted small">This removes all your entries, bills and settings. It cannot be undone.</p>
+  <form method="post" action="/account/delete" onsubmit="return confirm('Delete your account and all data? This cannot be undone.')">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label for="confirm-pass">Type your password to confirm</label>
+    <input id="confirm-pass" type="password" name="password" autocomplete="current-password" required>
+    <button class="primary danger">Delete my account</button>
+  </form>
+</div>
+
+<p class="center"><a href="/about">About {{ app_name }}</a> · <a href="/logout">Log out</a></p>
+{% endblock %}

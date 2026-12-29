@@ -1,0 +1,277 @@
+:root{
+  --page:linear-gradient(170deg,#f8fbff 0%,#ecf3ff 48%,#dfeaff 100%);
+  --wave:#2563eb;
+  --wave-opacity:.13;
+  --card:rgba(255,255,255,.78);
+  --input:rgba(255,255,255,.88);
+  --text:#101a2e;
+  --muted:#5b6a85;
+  --line:rgba(16,26,46,.11);
+  --accent:#2563eb;
+  --accent-2:#4f46e5;
+  --accent-grad:linear-gradient(135deg,#3b82f6 0%,#2563eb 52%,#4f46e5 100%);
+  --accent-soft:rgba(37,99,235,.38);
+  --ok:#0e9f6e;
+  --warn:#d97706;
+  --bad:#dc2626;
+  --shadow:0 16px 40px -24px rgba(37,99,235,.38),0 2px 10px rgba(16,26,46,.05);
+  --h0:#e3ecfa;
+  --h1:#c7dafc;
+  --h2:#93b6f8;
+  --h3:#4f86ef;
+  --h4:#1d4ed8;
+  --nav:rgba(255,255,255,.86);
+  --tip-ink:#fff;
+}
+.dark{
+  --page:linear-gradient(170deg,#07060b 0%,#0e0a1c 46%,#1a1033 100%);
+  --wave:#8b6cf6;
+  --wave-opacity:.20;
+  --card:rgba(255,255,255,.055);
+  --input:rgba(255,255,255,.05);
+  --text:#f2effb;
+  --muted:#9c96b5;
+  --line:rgba(255,255,255,.10);
+  --accent:#8b6cf6;
+  --accent-2:#c084fc;
+  --accent-grad:linear-gradient(135deg,#6d5df6 0%,#8b6cf6 55%,#b06cf7 100%);
+  --accent-soft:rgba(139,108,246,.48);
+  --ok:#34d399;
+  --warn:#fbbf24;
+  --bad:#fb7185;
+  --shadow:0 18px 50px -24px rgba(0,0,0,.85),0 2px 12px rgba(0,0,0,.3);
+  --h0:#1d1930;
+  --h1:#2a2352;
+  --h2:#463a86;
+  --h3:#7a5cf0;
+  --h4:#c9b8ff;
+  --nav:rgba(12,9,24,.86);
+  --tip-ink:#0b0814;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body:before{content:'';position:fixed;inset:0 0 0 -400px;z-index:-1;pointer-events:none;background:var(--wave);
+  opacity:var(--wave-opacity);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Cpath%20d%3D%27M0%20-102.8%20L8%20-103.4%20L16%20-103.2%20L24%20-102.4%20L32%20-101.1%20L40%20-99.4%20L48%20-97.5%20L56%20-95.4%20L64%20-93.3%20L72%20-91.2%20L80%20-88.8%20L88%20-86.2%20L96%20-83.2%20L104%20-79.6%20L112%20-75.3%20L120%20-70.4%20L128%20-65.0%20L136%20-59.1%20L144%20-53.3%20L152%20-47.7%20L160%20-42.9%20L168%20-39.3%20L176%20-37.2%20L184%20-36.9%20L192%20-38.5%20L200%20-41.9%20L208%20-47.1%20L216%20-53.5%20L224%20-60.8%20L232%20-68.5%20L240%20-75.9%20L248%20-82.6%20L256%20-88.1%20L264%20-92.2%20L272%20-94.8%20L280%20-95.9%20L288%20-95.7%20L296%20-94.6%20L304%20-92.9%20L312%20-91.1%20L320%20-89.6%20L328%20-88.6%20L336%20-88.3%20L344%20-88.9%20L352%20-90.3%20L360%20-92.4%20L368%20-94.8%20L376%20-97.3%20L384%20-99.6%20L392%20-101.5%20L400%20-102.8M0%20-46.4%20L8%20-41.0%20L16%20-36.0%20L24%20-31.8%20L32%20-28.6%20L40%20-26.7%20L48%20-26.0%20L56%20-26.5%20L64%20-28.0%20L72%20-30.1%20L80%20-32.4%20L88%20-34.4%20L96%20-35.8%20L104%20-36.2%20L112%20-35.4%20L120%20-33.3%20L128%20-30.1%20L136%20-25.8%20L144%20-21.1%20L152%20-16.2%20L160%20-11.7%20L168%20-8.2%20L176%20-5.9%20L184%20-5.2%20L192%20-6.2%20L200%20-8.8%20L208%20-13.0%20L216%20-18.4%20L224%20-24.7%20L232%20-31.3%20L240%20-38.1%20L248%20-44.5%20L256%20-50.3%20L264%20-55.3%20L272%20-59.5%20L280%20-62.9%20L288%20-65.6%20L296%20-67.7%20L304%20-69.3%20L312%20-70.5%20L320%20-71.4%20L328%20-71.9%20L336%20-72.0%20L344%20-71.5%20L352%20-70.3%20L360%20-68.3%20L368%20-65.4%20L376%20-61.6%20L384%20-57.0%20L392%20-51.9%20L400%20-46.4M0%200.0%20L8%208.7%20L16%2016.8%20L24%2023.9%20L32%2029.5%20L40%2033.4%20L48%2035.4%20L56%2035.7%20L64%2034.5%20L72%2032.1%20L80%2028.8%20L88%2025.3%20L96%2021.7%20L104%2018.4%20L112%2015.7%20L120%2013.6%20L128%2012.0%20L136%2010.9%20L144%2010.2%20L152%209.4%20L160%208.6%20L168%207.5%20L176%206.1%20L184%204.3%20L192%202.2%20L200%200.0%20L208%20-2.2%20L216%20-4.3%20L224%20-6.1%20L232%20-7.5%20L240%20-8.6%20L248%20-9.4%20L256%20-10.2%20L264%20-10.9%20L272%20-12.0%20L280%20-13.6%20L288%20-15.7%20L296%20-18.4%20L304%20-21.7%20L312%20-25.3%20L320%20-28.8%20L328%20-32.1%20L336%20-34.5%20L344%20-35.7%20L352%20-35.4%20L360%20-33.4%20L368%20-29.5%20L376%20-23.9%20L384%20-16.8%20L392%20-8.7%20L400%20-0.0M0%2046.4%20L8%2051.9%20L16%2057.0%20L24%2061.6%20L32%2065.4%20L40%2068.3%20L48%2070.3%20L56%2071.5%20L64%2072.0%20L72%2071.9%20L80%2071.4%20L88%2070.5%20L96%2069.3%20L104%2067.7%20L112%2065.6%20L120%2062.9%20L128%2059.5%20L136%2055.3%20L144%2050.3%20L152%2044.5%20L160%2038.1%20L168%2031.3%20L176%2024.7%20L184%2018.4%20L192%2013.0%20L200%208.8%20L208%206.2%20L216%205.2%20L224%205.9%20L232%208.2%20L240%2011.7%20L248%2016.2%20L256%2021.1%20L264%2025.8%20L272%2030.1%20L280%2033.3%20L288%2035.4%20L296%2036.2%20L304%2035.8%20L312%2034.4%20L320%2032.4%20L328%2030.1%20L336%2028.0%20L344%2026.5%20L352%2026.0%20L360%2026.7%20L368%2028.6%20L376%2031.8%20L384%2036.0%20L392%2041.0%20L400%2046.4M0%20102.8%20L8%20101.5%20L16%2099.6%20L24%2097.3%20L32%2094.8%20L40%2092.4%20L48%2090.3%20L56%2088.9%20L64%2088.3%20L72%2088.6%20L80%2089.6%20L88%2091.1%20L96%2092.9%20L104%2094.6%20L112%2095.7%20L120%2095.9%20L128%2094.8%20L136%2092.2%20L144%2088.1%20L152%2082.6%20L160%2075.9%20L168%2068.5%20L176%2060.8%20L184%2053.5%20L192%2047.1%20L200%2041.9%20L208%2038.5%20L216%2036.9%20L224%2037.2%20L232%2039.3%20L240%2042.9%20L248%2047.7%20L256%2053.3%20L264%2059.1%20L272%2065.0%20L280%2070.4%20L288%2075.3%20L296%2079.6%20L304%2083.2%20L312%2086.2%20L320%2088.8%20L328%2091.2%20L336%2093.3%20L344%2095.4%20L352%2097.5%20L360%2099.4%20L368%20101.1%20L376%20102.4%20L384%20103.2%20L392%20103.4%20L400%20102.8M0%20158.1%20L8%20152.9%20L16%20146.5%20L24%20139.2%20L32%20131.5%20L40%20124.1%20L48%20117.4%20L56%20111.9%20L64%20107.8%20L72%20105.2%20L80%20104.1%20L88%20104.3%20L96%20105.4%20L104%20107.1%20L112%20108.9%20L120%20110.4%20L128%20111.4%20L136%20111.7%20L144%20111.1%20L152%20109.7%20L160%20107.6%20L168%20105.2%20L176%20102.7%20L184%20100.4%20L192%2098.5%20L200%2097.2%20L208%2096.6%20L216%2096.8%20L224%2097.6%20L232%2098.9%20L240%20100.6%20L248%20102.5%20L256%20104.6%20L264%20106.7%20L272%20108.8%20L280%20111.2%20L288%20113.8%20L296%20116.8%20L304%20120.4%20L312%20124.7%20L320%20129.6%20L328%20135.0%20L336%20140.9%20L344%20146.7%20L352%20152.3%20L360%20157.1%20L368%20160.7%20L376%20162.8%20L384%20163.1%20L392%20161.5%20L400%20158.1M0%20191.2%20L8%20187.0%20L16%20181.6%20L24%20175.3%20L32%20168.7%20L40%20161.9%20L48%20155.5%20L56%20149.7%20L64%20144.7%20L72%20140.5%20L80%20137.1%20L88%20134.4%20L96%20132.3%20L104%20130.7%20L112%20129.5%20L120%20128.6%20L128%20128.1%20L136%20128.0%20L144%20128.5%20L152%20129.7%20L160%20131.7%20L168%20134.6%20L176%20138.4%20L184%20143.0%20L192%20148.1%20L200%20153.6%20L208%20159.0%20L216%20164.0%20L224%20168.2%20L232%20171.4%20L240%20173.3%20L248%20174.0%20L256%20173.5%20L264%20172.0%20L272%20169.9%20L280%20167.6%20L288%20165.6%20L296%20164.2%20L304%20163.8%20L312%20164.6%20L320%20166.7%20L328%20169.9%20L336%20174.2%20L344%20178.9%20L352%20183.8%20L360%20188.3%20L368%20191.8%20L376%20194.1%20L384%20194.8%20L392%20193.8%20L400%20191.2M0%20200.0%20L8%20197.8%20L16%20195.7%20L24%20193.9%20L32%20192.5%20L40%20191.4%20L48%20190.6%20L56%20189.8%20L64%20189.1%20L72%20188.0%20L80%20186.4%20L88%20184.3%20L96%20181.6%20L104%20178.3%20L112%20174.7%20L120%20171.2%20L128%20167.9%20L136%20165.5%20L144%20164.3%20L152%20164.6%20L160%20166.6%20L168%20170.5%20L176%20176.1%20L184%20183.2%20L192%20191.3%20L200%20200.0%20L208%20208.7%20L216%20216.8%20L224%20223.9%20L232%20229.5%20L240%20233.4%20L248%20235.4%20L256%20235.7%20L264%20234.5%20L272%20232.1%20L280%20228.8%20L288%20225.3%20L296%20221.7%20L304%20218.4%20L312%20215.7%20L320%20213.6%20L328%20212.0%20L336%20210.9%20L344%20210.2%20L352%20209.4%20L360%20208.6%20L368%20207.5%20L376%20206.1%20L384%20204.3%20L392%20202.2%20L400%20200.0M0%20208.8%20L8%20206.2%20L16%20205.2%20L24%20205.9%20L32%20208.2%20L40%20211.7%20L48%20216.2%20L56%20221.1%20L64%20225.8%20L72%20230.1%20L80%20233.3%20L88%20235.4%20L96%20236.2%20L104%20235.8%20L112%20234.4%20L120%20232.4%20L128%20230.1%20L136%20228.0%20L144%20226.5%20L152%20226.0%20L160%20226.7%20L168%20228.6%20L176%20231.8%20L184%20236.0%20L192%20241.0%20L200%20246.4%20L208%20251.9%20L216%20257.0%20L224%20261.6%20L232%20265.4%20L240%20268.3%20L248%20270.3%20L256%20271.5%20L264%20272.0%20L272%20271.9%20L280%20271.4%20L288%20270.5%20L296%20269.3%20L304%20267.7%20L312%20265.6%20L320%20262.9%20L328%20259.5%20L336%20255.3%20L344%20250.3%20L352%20244.5%20L360%20238.1%20L368%20231.3%20L376%20224.7%20L384%20218.4%20L392%20213.0%20L400%20208.8M0%20241.9%20L8%20238.5%20L16%20236.9%20L24%20237.2%20L32%20239.3%20L40%20242.9%20L48%20247.7%20L56%20253.3%20L64%20259.1%20L72%20265.0%20L80%20270.4%20L88%20275.3%20L96%20279.6%20L104%20283.2%20L112%20286.2%20L120%20288.8%20L128%20291.2%20L136%20293.3%20L144%20295.4%20L152%20297.5%20L160%20299.4%20L168%20301.1%20L176%20302.4%20L184%20303.2%20L192%20303.4%20L200%20302.8%20L208%20301.5%20L216%20299.6%20L224%20297.3%20L232%20294.8%20L240%20292.4%20L248%20290.3%20L256%20288.9%20L264%20288.3%20L272%20288.6%20L280%20289.6%20L288%20291.1%20L296%20292.9%20L304%20294.6%20L312%20295.7%20L320%20295.9%20L328%20294.8%20L336%20292.2%20L344%20288.1%20L352%20282.6%20L360%20275.9%20L368%20268.5%20L376%20260.8%20L384%20253.5%20L392%20247.1%20L400%20241.9M0%20297.2%20L8%20296.6%20L16%20296.8%20L24%20297.6%20L32%20298.9%20L40%20300.6%20L48%20302.5%20L56%20304.6%20L64%20306.7%20L72%20308.8%20L80%20311.2%20L88%20313.8%20L96%20316.8%20L104%20320.4%20L112%20324.7%20L120%20329.6%20L128%20335.0%20L136%20340.9%20L144%20346.7%20L152%20352.3%20L160%20357.1%20L168%20360.7%20L176%20362.8%20L184%20363.1%20L192%20361.5%20L200%20358.1%20L208%20352.9%20L216%20346.5%20L224%20339.2%20L232%20331.5%20L240%20324.1%20L248%20317.4%20L256%20311.9%20L264%20307.8%20L272%20305.2%20L280%20304.1%20L288%20304.3%20L296%20305.4%20L304%20307.1%20L312%20308.9%20L320%20310.4%20L328%20311.4%20L336%20311.7%20L344%20311.1%20L352%20309.7%20L360%20307.6%20L368%20305.2%20L376%20302.7%20L384%20300.4%20L392%20298.5%20L400%20297.2M0%20353.6%20L8%20359.0%20L16%20364.0%20L24%20368.2%20L32%20371.4%20L40%20373.3%20L48%20374.0%20L56%20373.5%20L64%20372.0%20L72%20369.9%20L80%20367.6%20L88%20365.6%20L96%20364.2%20L104%20363.8%20L112%20364.6%20L120%20366.7%20L128%20369.9%20L136%20374.2%20L144%20378.9%20L152%20383.8%20L160%20388.3%20L168%20391.8%20L176%20394.1%20L184%20394.8%20L192%20393.8%20L200%20391.2%20L208%20387.0%20L216%20381.6%20L224%20375.3%20L232%20368.7%20L240%20361.9%20L248%20355.5%20L256%20349.7%20L264%20344.7%20L272%20340.5%20L280%20337.1%20L288%20334.4%20L296%20332.3%20L304%20330.7%20L312%20329.5%20L320%20328.6%20L328%20328.1%20L336%20328.0%20L344%20328.5%20L352%20329.7%20L360%20331.7%20L368%20334.6%20L376%20338.4%20L384%20343.0%20L392%20348.1%20L400%20353.6M0%20400.0%20L8%20408.7%20L16%20416.8%20L24%20423.9%20L32%20429.5%20L40%20433.4%20L48%20435.4%20L56%20435.7%20L64%20434.5%20L72%20432.1%20L80%20428.8%20L88%20425.3%20L96%20421.7%20L104%20418.4%20L112%20415.7%20L120%20413.6%20L128%20412.0%20L136%20410.9%20L144%20410.2%20L152%20409.4%20L160%20408.6%20L168%20407.5%20L176%20406.1%20L184%20404.3%20L192%20402.2%20L200%20400.0%20L208%20397.8%20L216%20395.7%20L224%20393.9%20L232%20392.5%20L240%20391.4%20L248%20390.6%20L256%20389.8%20L264%20389.1%20L272%20388.0%20L280%20386.4%20L288%20384.3%20L296%20381.6%20L304%20378.3%20L312%20374.7%20L320%20371.2%20L328%20367.9%20L336%20365.5%20L344%20364.3%20L352%20364.6%20L360%20366.6%20L368%20370.5%20L376%20376.1%20L384%20383.2%20L392%20391.3%20L400%20400.0M0%20446.4%20L8%20451.9%20L16%20457.0%20L24%20461.6%20L32%20465.4%20L40%20468.3%20L48%20470.3%20L56%20471.5%20L64%20472.0%20L72%20471.9%20L80%20471.4%20L88%20470.5%20L96%20469.3%20L104%20467.7%20L112%20465.6%20L120%20462.9%20L128%20459.5%20L136%20455.3%20L144%20450.3%20L152%20444.5%20L160%20438.1%20L168%20431.3%20L176%20424.7%20L184%20418.4%20L192%20413.0%20L200%20408.8%20L208%20406.2%20L216%20405.2%20L224%20405.9%20L232%20408.2%20L240%20411.7%20L248%20416.2%20L256%20421.1%20L264%20425.8%20L272%20430.1%20L280%20433.3%20L288%20435.4%20L296%20436.2%20L304%20435.8%20L312%20434.4%20L320%20432.4%20L328%20430.1%20L336%20428.0%20L344%20426.5%20L352%20426.0%20L360%20426.7%20L368%20428.6%20L376%20431.8%20L384%20436.0%20L392%20441.0%20L400%20446.4M0%20502.8%20L8%20501.5%20L16%20499.6%20L24%20497.3%20L32%20494.8%20L40%20492.4%20L48%20490.3%20L56%20488.9%20L64%20488.3%20L72%20488.6%20L80%20489.6%20L88%20491.1%20L96%20492.9%20L104%20494.6%20L112%20495.7%20L120%20495.9%20L128%20494.8%20L136%20492.2%20L144%20488.1%20L152%20482.6%20L160%20475.9%20L168%20468.5%20L176%20460.8%20L184%20453.5%20L192%20447.1%20L200%20441.9%20L208%20438.5%20L216%20436.9%20L224%20437.2%20L232%20439.3%20L240%20442.9%20L248%20447.7%20L256%20453.3%20L264%20459.1%20L272%20465.0%20L280%20470.4%20L288%20475.3%20L296%20479.6%20L304%20483.2%20L312%20486.2%20L320%20488.8%20L328%20491.2%20L336%20493.3%20L344%20495.4%20L352%20497.5%20L360%20499.4%20L368%20501.1%20L376%20502.4%20L384%20503.2%20L392%20503.4%20L400%20502.8%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.5%27%2F%3E%3C%2Fsvg%3E") 0 0/400px 400px;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Cpath%20d%3D%27M0%20-102.8%20L8%20-103.4%20L16%20-103.2%20L24%20-102.4%20L32%20-101.1%20L40%20-99.4%20L48%20-97.5%20L56%20-95.4%20L64%20-93.3%20L72%20-91.2%20L80%20-88.8%20L88%20-86.2%20L96%20-83.2%20L104%20-79.6%20L112%20-75.3%20L120%20-70.4%20L128%20-65.0%20L136%20-59.1%20L144%20-53.3%20L152%20-47.7%20L160%20-42.9%20L168%20-39.3%20L176%20-37.2%20L184%20-36.9%20L192%20-38.5%20L200%20-41.9%20L208%20-47.1%20L216%20-53.5%20L224%20-60.8%20L232%20-68.5%20L240%20-75.9%20L248%20-82.6%20L256%20-88.1%20L264%20-92.2%20L272%20-94.8%20L280%20-95.9%20L288%20-95.7%20L296%20-94.6%20L304%20-92.9%20L312%20-91.1%20L320%20-89.6%20L328%20-88.6%20L336%20-88.3%20L344%20-88.9%20L352%20-90.3%20L360%20-92.4%20L368%20-94.8%20L376%20-97.3%20L384%20-99.6%20L392%20-101.5%20L400%20-102.8M0%20-46.4%20L8%20-41.0%20L16%20-36.0%20L24%20-31.8%20L32%20-28.6%20L40%20-26.7%20L48%20-26.0%20L56%20-26.5%20L64%20-28.0%20L72%20-30.1%20L80%20-32.4%20L88%20-34.4%20L96%20-35.8%20L104%20-36.2%20L112%20-35.4%20L120%20-33.3%20L128%20-30.1%20L136%20-25.8%20L144%20-21.1%20L152%20-16.2%20L160%20-11.7%20L168%20-8.2%20L176%20-5.9%20L184%20-5.2%20L192%20-6.2%20L200%20-8.8%20L208%20-13.0%20L216%20-18.4%20L224%20-24.7%20L232%20-31.3%20L240%20-38.1%20L248%20-44.5%20L256%20-50.3%20L264%20-55.3%20L272%20-59.5%20L280%20-62.9%20L288%20-65.6%20L296%20-67.7%20L304%20-69.3%20L312%20-70.5%20L320%20-71.4%20L328%20-71.9%20L336%20-72.0%20L344%20-71.5%20L352%20-70.3%20L360%20-68.3%20L368%20-65.4%20L376%20-61.6%20L384%20-57.0%20L392%20-51.9%20L400%20-46.4M0%200.0%20L8%208.7%20L16%2016.8%20L24%2023.9%20L32%2029.5%20L40%2033.4%20L48%2035.4%20L56%2035.7%20L64%2034.5%20L72%2032.1%20L80%2028.8%20L88%2025.3%20L96%2021.7%20L104%2018.4%20L112%2015.7%20L120%2013.6%20L128%2012.0%20L136%2010.9%20L144%2010.2%20L152%209.4%20L160%208.6%20L168%207.5%20L176%206.1%20L184%204.3%20L192%202.2%20L200%200.0%20L208%20-2.2%20L216%20-4.3%20L224%20-6.1%20L232%20-7.5%20L240%20-8.6%20L248%20-9.4%20L256%20-10.2%20L264%20-10.9%20L272%20-12.0%20L280%20-13.6%20L288%20-15.7%20L296%20-18.4%20L304%20-21.7%20L312%20-25.3%20L320%20-28.8%20L328%20-32.1%20L336%20-34.5%20L344%20-35.7%20L352%20-35.4%20L360%20-33.4%20L368%20-29.5%20L376%20-23.9%20L384%20-16.8%20L392%20-8.7%20L400%20-0.0M0%2046.4%20L8%2051.9%20L16%2057.0%20L24%2061.6%20L32%2065.4%20L40%2068.3%20L48%2070.3%20L56%2071.5%20L64%2072.0%20L72%2071.9%20L80%2071.4%20L88%2070.5%20L96%2069.3%20L104%2067.7%20L112%2065.6%20L120%2062.9%20L128%2059.5%20L136%2055.3%20L144%2050.3%20L152%2044.5%20L160%2038.1%20L168%2031.3%20L176%2024.7%20L184%2018.4%20L192%2013.0%20L200%208.8%20L208%206.2%20L216%205.2%20L224%205.9%20L232%208.2%20L240%2011.7%20L248%2016.2%20L256%2021.1%20L264%2025.8%20L272%2030.1%20L280%2033.3%20L288%2035.4%20L296%2036.2%20L304%2035.8%20L312%2034.4%20L320%2032.4%20L328%2030.1%20L336%2028.0%20L344%2026.5%20L352%2026.0%20L360%2026.7%20L368%2028.6%20L376%2031.8%20L384%2036.0%20L392%2041.0%20L400%2046.4M0%20102.8%20L8%20101.5%20L16%2099.6%20L24%2097.3%20L32%2094.8%20L40%2092.4%20L48%2090.3%20L56%2088.9%20L64%2088.3%20L72%2088.6%20L80%2089.6%20L88%2091.1%20L96%2092.9%20L104%2094.6%20L112%2095.7%20L120%2095.9%20L128%2094.8%20L136%2092.2%20L144%2088.1%20L152%2082.6%20L160%2075.9%20L168%2068.5%20L176%2060.8%20L184%2053.5%20L192%2047.1%20L200%2041.9%20L208%2038.5%20L216%2036.9%20L224%2037.2%20L232%2039.3%20L240%2042.9%20L248%2047.7%20L256%2053.3%20L264%2059.1%20L272%2065.0%20L280%2070.4%20L288%2075.3%20L296%2079.6%20L304%2083.2%20L312%2086.2%20L320%2088.8%20L328%2091.2%20L336%2093.3%20L344%2095.4%20L352%2097.5%20L360%2099.4%20L368%20101.1%20L376%20102.4%20L384%20103.2%20L392%20103.4%20L400%20102.8M0%20158.1%20L8%20152.9%20L16%20146.5%20L24%20139.2%20L32%20131.5%20L40%20124.1%20L48%20117.4%20L56%20111.9%20L64%20107.8%20L72%20105.2%20L80%20104.1%20L88%20104.3%20L96%20105.4%20L104%20107.1%20L112%20108.9%20L120%20110.4%20L128%20111.4%20L136%20111.7%20L144%20111.1%20L152%20109.7%20L160%20107.6%20L168%20105.2%20L176%20102.7%20L184%20100.4%20L192%2098.5%20L200%2097.2%20L208%2096.6%20L216%2096.8%20L224%2097.6%20L232%2098.9%20L240%20100.6%20L248%20102.5%20L256%20104.6%20L264%20106.7%20L272%20108.8%20L280%20111.2%20L288%20113.8%20L296%20116.8%20L304%20120.4%20L312%20124.7%20L320%20129.6%20L328%20135.0%20L336%20140.9%20L344%20146.7%20L352%20152.3%20L360%20157.1%20L368%20160.7%20L376%20162.8%20L384%20163.1%20L392%20161.5%20L400%20158.1M0%20191.2%20L8%20187.0%20L16%20181.6%20L24%20175.3%20L32%20168.7%20L40%20161.9%20L48%20155.5%20L56%20149.7%20L64%20144.7%20L72%20140.5%20L80%20137.1%20L88%20134.4%20L96%20132.3%20L104%20130.7%20L112%20129.5%20L120%20128.6%20L128%20128.1%20L136%20128.0%20L144%20128.5%20L152%20129.7%20L160%20131.7%20L168%20134.6%20L176%20138.4%20L184%20143.0%20L192%20148.1%20L200%20153.6%20L208%20159.0%20L216%20164.0%20L224%20168.2%20L232%20171.4%20L240%20173.3%20L248%20174.0%20L256%20173.5%20L264%20172.0%20L272%20169.9%20L280%20167.6%20L288%20165.6%20L296%20164.2%20L304%20163.8%20L312%20164.6%20L320%20166.7%20L328%20169.9%20L336%20174.2%20L344%20178.9%20L352%20183.8%20L360%20188.3%20L368%20191.8%20L376%20194.1%20L384%20194.8%20L392%20193.8%20L400%20191.2M0%20200.0%20L8%20197.8%20L16%20195.7%20L24%20193.9%20L32%20192.5%20L40%20191.4%20L48%20190.6%20L56%20189.8%20L64%20189.1%20L72%20188.0%20L80%20186.4%20L88%20184.3%20L96%20181.6%20L104%20178.3%20L112%20174.7%20L120%20171.2%20L128%20167.9%20L136%20165.5%20L144%20164.3%20L152%20164.6%20L160%20166.6%20L168%20170.5%20L176%20176.1%20L184%20183.2%20L192%20191.3%20L200%20200.0%20L208%20208.7%20L216%20216.8%20L224%20223.9%20L232%20229.5%20L240%20233.4%20L248%20235.4%20L256%20235.7%20L264%20234.5%20L272%20232.1%20L280%20228.8%20L288%20225.3%20L296%20221.7%20L304%20218.4%20L312%20215.7%20L320%20213.6%20L328%20212.0%20L336%20210.9%20L344%20210.2%20L352%20209.4%20L360%20208.6%20L368%20207.5%20L376%20206.1%20L384%20204.3%20L392%20202.2%20L400%20200.0M0%20208.8%20L8%20206.2%20L16%20205.2%20L24%20205.9%20L32%20208.2%20L40%20211.7%20L48%20216.2%20L56%20221.1%20L64%20225.8%20L72%20230.1%20L80%20233.3%20L88%20235.4%20L96%20236.2%20L104%20235.8%20L112%20234.4%20L120%20232.4%20L128%20230.1%20L136%20228.0%20L144%20226.5%20L152%20226.0%20L160%20226.7%20L168%20228.6%20L176%20231.8%20L184%20236.0%20L192%20241.0%20L200%20246.4%20L208%20251.9%20L216%20257.0%20L224%20261.6%20L232%20265.4%20L240%20268.3%20L248%20270.3%20L256%20271.5%20L264%20272.0%20L272%20271.9%20L280%20271.4%20L288%20270.5%20L296%20269.3%20L304%20267.7%20L312%20265.6%20L320%20262.9%20L328%20259.5%20L336%20255.3%20L344%20250.3%20L352%20244.5%20L360%20238.1%20L368%20231.3%20L376%20224.7%20L384%20218.4%20L392%20213.0%20L400%20208.8M0%20241.9%20L8%20238.5%20L16%20236.9%20L24%20237.2%20L32%20239.3%20L40%20242.9%20L48%20247.7%20L56%20253.3%20L64%20259.1%20L72%20265.0%20L80%20270.4%20L88%20275.3%20L96%20279.6%20L104%20283.2%20L112%20286.2%20L120%20288.8%20L128%20291.2%20L136%20293.3%20L144%20295.4%20L152%20297.5%20L160%20299.4%20L168%20301.1%20L176%20302.4%20L184%20303.2%20L192%20303.4%20L200%20302.8%20L208%20301.5%20L216%20299.6%20L224%20297.3%20L232%20294.8%20L240%20292.4%20L248%20290.3%20L256%20288.9%20L264%20288.3%20L272%20288.6%20L280%20289.6%20L288%20291.1%20L296%20292.9%20L304%20294.6%20L312%20295.7%20L320%20295.9%20L328%20294.8%20L336%20292.2%20L344%20288.1%20L352%20282.6%20L360%20275.9%20L368%20268.5%20L376%20260.8%20L384%20253.5%20L392%20247.1%20L400%20241.9M0%20297.2%20L8%20296.6%20L16%20296.8%20L24%20297.6%20L32%20298.9%20L40%20300.6%20L48%20302.5%20L56%20304.6%20L64%20306.7%20L72%20308.8%20L80%20311.2%20L88%20313.8%20L96%20316.8%20L104%20320.4%20L112%20324.7%20L120%20329.6%20L128%20335.0%20L136%20340.9%20L144%20346.7%20L152%20352.3%20L160%20357.1%20L168%20360.7%20L176%20362.8%20L184%20363.1%20L192%20361.5%20L200%20358.1%20L208%20352.9%20L216%20346.5%20L224%20339.2%20L232%20331.5%20L240%20324.1%20L248%20317.4%20L256%20311.9%20L264%20307.8%20L272%20305.2%20L280%20304.1%20L288%20304.3%20L296%20305.4%20L304%20307.1%20L312%20308.9%20L320%20310.4%20L328%20311.4%20L336%20311.7%20L344%20311.1%20L352%20309.7%20L360%20307.6%20L368%20305.2%20L376%20302.7%20L384%20300.4%20L392%20298.5%20L400%20297.2M0%20353.6%20L8%20359.0%20L16%20364.0%20L24%20368.2%20L32%20371.4%20L40%20373.3%20L48%20374.0%20L56%20373.5%20L64%20372.0%20L72%20369.9%20L80%20367.6%20L88%20365.6%20L96%20364.2%20L104%20363.8%20L112%20364.6%20L120%20366.7%20L128%20369.9%20L136%20374.2%20L144%20378.9%20L152%20383.8%20L160%20388.3%20L168%20391.8%20L176%20394.1%20L184%20394.8%20L192%20393.8%20L200%20391.2%20L208%20387.0%20L216%20381.6%20L224%20375.3%20L232%20368.7%20L240%20361.9%20L248%20355.5%20L256%20349.7%20L264%20344.7%20L272%20340.5%20L280%20337.1%20L288%20334.4%20L296%20332.3%20L304%20330.7%20L312%20329.5%20L320%20328.6%20L328%20328.1%20L336%20328.0%20L344%20328.5%20L352%20329.7%20L360%20331.7%20L368%20334.6%20L376%20338.4%20L384%20343.0%20L392%20348.1%20L400%20353.6M0%20400.0%20L8%20408.7%20L16%20416.8%20L24%20423.9%20L32%20429.5%20L40%20433.4%20L48%20435.4%20L56%20435.7%20L64%20434.5%20L72%20432.1%20L80%20428.8%20L88%20425.3%20L96%20421.7%20L104%20418.4%20L112%20415.7%20L120%20413.6%20L128%20412.0%20L136%20410.9%20L144%20410.2%20L152%20409.4%20L160%20408.6%20L168%20407.5%20L176%20406.1%20L184%20404.3%20L192%20402.2%20L200%20400.0%20L208%20397.8%20L216%20395.7%20L224%20393.9%20L232%20392.5%20L240%20391.4%20L248%20390.6%20L256%20389.8%20L264%20389.1%20L272%20388.0%20L280%20386.4%20L288%20384.3%20L296%20381.6%20L304%20378.3%20L312%20374.7%20L320%20371.2%20L328%20367.9%20L336%20365.5%20L344%20364.3%20L352%20364.6%20L360%20366.6%20L368%20370.5%20L376%20376.1%20L384%20383.2%20L392%20391.3%20L400%20400.0M0%20446.4%20L8%20451.9%20L16%20457.0%20L24%20461.6%20L32%20465.4%20L40%20468.3%20L48%20470.3%20L56%20471.5%20L64%20472.0%20L72%20471.9%20L80%20471.4%20L88%20470.5%20L96%20469.3%20L104%20467.7%20L112%20465.6%20L120%20462.9%20L128%20459.5%20L136%20455.3%20L144%20450.3%20L152%20444.5%20L160%20438.1%20L168%20431.3%20L176%20424.7%20L184%20418.4%20L192%20413.0%20L200%20408.8%20L208%20406.2%20L216%20405.2%20L224%20405.9%20L232%20408.2%20L240%20411.7%20L248%20416.2%20L256%20421.1%20L264%20425.8%20L272%20430.1%20L280%20433.3%20L288%20435.4%20L296%20436.2%20L304%20435.8%20L312%20434.4%20L320%20432.4%20L328%20430.1%20L336%20428.0%20L344%20426.5%20L352%20426.0%20L360%20426.7%20L368%20428.6%20L376%20431.8%20L384%20436.0%20L392%20441.0%20L400%20446.4M0%20502.8%20L8%20501.5%20L16%20499.6%20L24%20497.3%20L32%20494.8%20L40%20492.4%20L48%20490.3%20L56%20488.9%20L64%20488.3%20L72%20488.6%20L80%20489.6%20L88%20491.1%20L96%20492.9%20L104%20494.6%20L112%20495.7%20L120%20495.9%20L128%20494.8%20L136%20492.2%20L144%20488.1%20L152%20482.6%20L160%20475.9%20L168%20468.5%20L176%20460.8%20L184%20453.5%20L192%20447.1%20L200%20441.9%20L208%20438.5%20L216%20436.9%20L224%20437.2%20L232%20439.3%20L240%20442.9%20L248%20447.7%20L256%20453.3%20L264%20459.1%20L272%20465.0%20L280%20470.4%20L288%20475.3%20L296%20479.6%20L304%20483.2%20L312%20486.2%20L320%20488.8%20L328%20491.2%20L336%20493.3%20L344%20495.4%20L352%20497.5%20L360%20499.4%20L368%20501.1%20L376%20502.4%20L384%20503.2%20L392%20503.4%20L400%20502.8%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.5%27%2F%3E%3C%2Fsvg%3E") 0 0/400px 400px;
+  animation:flow 30s linear infinite}
+@keyframes flow{to{transform:translateX(400px)}}
+@media (prefers-reduced-motion:reduce){body:before{animation:none}}
+body{
+  font-family:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--page);
+  background-attachment:fixed;
+  color:var(--text);
+  max-width:480px;
+  min-height:100vh;
+  margin:0 auto;
+  padding:0 16px 108px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  transition:color .3s;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.15;margin:0 0 8px}
+h2{font-size:26px;letter-spacing:-.02em;margin-top:10px}
+h3{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+h3 svg{width:18px;height:18px;color:var(--accent)}
+p{margin:8px 0}
+img,svg{max-width:100%}
+ul{margin:8px 0;padding-left:20px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:999px;z-index:20}
+.skip:focus{left:12px}
+
+.bar{position:sticky;top:0;z-index:7;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin:0 -16px 6px;padding:10px 16px;background:var(--nav);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:800;font-size:19px;line-height:1.15;letter-spacing:.01em}
+.brand:hover{text-decoration:none}
+.brand svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 8px 14px var(--accent-soft));transition:scale .15s}
+.brand:active svg{scale:.94}
+.brand em{font-style:normal;color:var(--muted)}
+
+.switch{position:relative;width:62px;height:34px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;flex:none}
+.switch span{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--accent-grad);display:grid;place-items:center;font-size:13px;color:#fff;transition:transform .4s cubic-bezier(.5,1.6,.4,1)}
+.switch span:before{content:"☀"}
+.dark .switch span{transform:translateX(28px) rotate(360deg)}
+.dark .switch span:before{content:"☾";color:#fff}
+
+.box,summary.form-card,summary.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0;box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary.form-card{text-align:center;font-weight:700}
+details[open]>summary.form-card{border-bottom-left-radius:8px;border-bottom-right-radius:8px;margin-bottom:0}
+details[open]>summary.card{margin-bottom:0}
+details[open]>summary.form-card+form.box{margin-top:0;border-top-left-radius:8px;border-top-right-radius:8px}
+details[open]>summary.card+form.box{margin-top:0;border-top-left-radius:8px;border-top-right-radius:8px}
+
+.muted{color:var(--muted);font-size:14px}
+.small{font-size:12.5px}
+.center{text-align:center}
+.caps{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:700}
+.pos{color:var(--ok)}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.imports{display:flex;gap:10px;margin-top:12px}
+.imports a{flex:1;text-align:center;font-weight:700;padding:12px 8px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);font-weight:600;font-size:14px;cursor:pointer}
+.pill:hover{text-decoration:none;border-color:var(--accent)}
+.pill svg{width:18px;height:18px;color:var(--accent)}
+.glow{border-color:transparent;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 13%,transparent),color-mix(in srgb,var(--accent-2) 13%,transparent));color:var(--accent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 45%,transparent)}
+.small-links{justify-content:flex-end;gap:18px;margin-top:10px;font-size:13.5px}
+.small-links a{display:inline-flex;align-items:center;gap:4px;color:var(--muted)}
+.small-links svg{width:16px;height:16px}
+
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 4px}
+input,select,button,textarea{font:inherit;color:var(--text)}
+input,select{width:100%;padding:12px 14px;margin:0;background:var(--input);border:1px solid var(--line);border-radius:14px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+input[type=checkbox]{width:auto;accent-color:var(--accent);margin:0}
+input[type=file]{padding:10px;font-size:13px}
+button{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;transition:scale .12s,opacity .2s}
+button:active{scale:.95}
+button.primary, .primary{display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:16px;padding:13px 18px;border:0;border-radius:999px;background:var(--accent-grad);color:#fff;font-weight:700;letter-spacing:.01em;box-shadow:0 12px 24px -12px var(--accent-soft)}
+.primary:active{scale:.98}
+.primary.slim{width:auto;margin:0;padding:11px 18px;flex:none}
+.primary.danger{background:linear-gradient(135deg,#f43f5e,#b91c1c)}
+.pill.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.link-btn{background:none;border:0;padding:4px 6px;color:var(--accent);font-size:13px;font-weight:600}
+.link-btn:hover{text-decoration:underline}
+.mini{padding:6px 12px;font-size:13px}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:6px}
+.sub{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.sub summary{font-weight:600;color:var(--accent);font-size:14px;padding:4px 0}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text);margin-top:12px;font-weight:500}
+
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin:12px 0;gap:4px;box-shadow:var(--shadow)}
+.seg a,.seg label{flex:1;text-align:center;padding:9px 6px;border-radius:999px;color:var(--muted);font-weight:600;font-size:14px;margin:0;cursor:pointer;position:relative}
+.seg a.on{background:var(--accent-grad);color:#fff;box-shadow:0 8px 18px -10px var(--accent-soft)}
+.seg a:hover{text-decoration:none}
+.seg.kind{margin:0 0 4px}
+.seg.kind input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg.kind label:has(input:checked){background:var(--accent-grad);color:#fff}
+.seg.kind label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+
+.note{margin:10px 0;padding:11px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(14,159,110,.14),color-mix(in srgb,var(--accent-2) 12%,transparent));border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);font-size:14px;font-weight:600;animation:rise .35s ease-out both}
+.error{margin:10px 0;padding:11px 14px;border-radius:14px;background:color-mix(in srgb,var(--bad) 12%,transparent);border:1px solid color-mix(in srgb,var(--bad) 40%,transparent);color:var(--bad);font-weight:600;font-size:14px}
+
+.total-card{cursor:pointer}
+.total-card h1{font-size:46px;font-weight:800;letter-spacing:-.03em;margin:6px 0 2px;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.income-line{font-size:13px;color:var(--muted);margin-bottom:10px}
+.income-line b{color:var(--ok)}
+.track{height:9px;border-radius:999px;background:var(--line);margin:8px 0;overflow:hidden}
+.track div{height:100%;border-radius:999px;background:var(--accent-grad);transition:width .8s}
+.track div.over{background:linear-gradient(90deg,#f59e0b,#e11d48)}
+
+.rail{display:flex;gap:14px;overflow-x:auto;padding:22px 8px 24px;margin:0 -16px;scroll-snap-type:x proximity;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.slip{flex:0 0 186px;padding:16px 14px 14px;position:relative;color:#241f33;border-radius:16px;scroll-snap-align:center;
+  background:linear-gradient(165deg,#fff7ec,#ffe9d1);box-shadow:0 18px 30px -20px rgba(29,24,48,.6);
+  animation:drop .55s ease-out both,sway 2.8s ease-in-out .55s infinite alternate}
+.slip:nth-child(even){animation-delay:.08s,.63s}
+.slip.c-food{background:linear-gradient(165deg,#fff6db,#ffe7a8)}
+.slip.c-travel{background:linear-gradient(165deg,#eef4ff,#cfe0ff)}
+.slip.c-shopping{background:linear-gradient(165deg,#f5edff,#e4d4ff)}
+.slip.c-home{background:linear-gradient(165deg,#e9f9ee,#c9f0d4)}
+.slip.c-other{background:linear-gradient(165deg,#fff0ea,#ffd9cc)}
+.slip.income{background:linear-gradient(165deg,#e9fbf3,#c3f2dc)}
+.slip small{color:#5c5670;font-size:11px;letter-spacing:.06em}
+.slip .amt{font-size:29px;font-weight:800;letter-spacing:-.02em;margin:8px 0;padding:6px 0;border-block:1px dashed rgba(36,31,51,.18)}
+.slip .acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.slip .acts a,.slip .acts button{color:#241f33;background:rgba(255,255,255,.68);border:0;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:999px}
+.slip .acts form{display:inline}
+.rail.grid{display:grid;grid-template-columns:repeat(2,1fr);overflow:visible;padding:14px 0;margin:0;gap:12px}
+.rail.grid .slip{flex:none;animation:none;transform:none}
+.rail.grid .amt{font-size:24px}
+.empty{margin:20px 8px;text-align:center}
+
+.box .row, .row{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px;margin:10px 0;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;box-shadow:var(--shadow);animation:rise .4s ease-out both}
+.row .right{text-align:right;flex:none}
+.list-head{margin-top:6px}
+.list-head .mini{flex:none}
+
+.hint summary{display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:0;padding:0;margin:0 0 12px;font-weight:400;text-align:left}
+.hint summary svg{width:18px;height:18px;color:var(--muted);flex:none}
+.legend{display:flex;gap:7px;justify-content:center;align-items:center;margin:12px 0 6px;font-size:12px}
+.legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.legend .dot.spend{background:var(--accent-grad)}
+.legend .dot.income{background:linear-gradient(180deg,#34d399,#0e9f6e)}
+.wrap{position:relative;margin-bottom:6px}
+#tip{position:absolute;display:none;transform:translate(-50%,-100%);background:var(--text);color:var(--tip-ink);padding:6px 10px;border-radius:10px;font-size:12.5px;text-align:center;white-space:nowrap;pointer-events:none;z-index:2}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px}
+.heat i{aspect-ratio:1;border-radius:3px;background:var(--h0);cursor:pointer;transition:scale .12s}
+.heat i:hover{scale:1.25}
+.heat .l1{background:var(--h1)}.heat .l2{background:var(--h2)}.heat .l3{background:var(--h3)}.heat .l4{background:var(--h4)}
+.heat .sel{outline:2px solid var(--text)}
+.heat i:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.pick{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;padding:11px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-weight:600;margin-top:10px;cursor:pointer;background:var(--input);font-size:14px}
+.pick svg{width:17px;height:17px;color:var(--accent)}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+
+.cat-row{margin-top:12px}
+.cat-row .top{font-size:14px}
+.meter{height:7px;border-radius:999px;background:var(--line);overflow:hidden;margin:6px 0}
+.meter span{display:block;height:100%;border-radius:999px;background:var(--accent-grad);transition:width .7s}
+.meter span.warn{background:linear-gradient(90deg,#fbbf24,#f97316)}
+.meter span.bad{background:linear-gradient(90deg,#fb7185,#b91c1c)}
+
+.chart{display:flex;gap:8px;align-items:flex-end;margin-top:12px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:3px;width:100%;height:104px}
+.bars span{width:38%;max-width:14px;min-height:3px;border-radius:6px 6px 3px 3px;height:calc(var(--h) * 1px)}
+.b-spend{background:var(--accent-grad)}
+.b-income{background:linear-gradient(180deg,#34d399,#0e9f6e)}
+.x{font-size:11px;color:var(--muted)}
+
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(448px,calc(100% - 24px));display:flex;justify-content:space-around;padding:8px 6px;
+  background:var(--nav);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);z-index:8;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border-radius:16px;color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:.02em}
+.nav a:hover{text-decoration:none;color:var(--text)}
+.nav a.on{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.nav svg{width:21px;height:21px}
+
+.back{font-size:14px;font-weight:600;display:inline-block;margin-top:8px}
+.page-head h2{margin-bottom:12px}
+.search{margin:8px 0 14px}
+.list li{margin:5px 0}
+
+.profile{display:flex;align-items:center;gap:14px}
+.avatar{width:48px;height:48px;border-radius:16px;background:var(--accent-grad);color:#fff;display:grid;place-items:center;flex:none}
+.avatar svg{width:26px;height:26px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font-size:13px;font-weight:600}
+.inline-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);margin:0}
+.inline-form{display:flex;gap:8px;align-items:center;margin-top:12px}
+.inline-form input{margin:0;flex:1}
+.danger-zone{border-color:color-mix(in srgb,var(--bad) 32%,transparent)}
+.danger-zone h3 svg{color:var(--bad)}
+
+.alert{display:flex;align-items:center;gap:12px}
+.alert p{margin:0;font-weight:600}
+.alert-dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--muted);box-shadow:0 0 0 5px color-mix(in srgb,var(--muted) 20%,transparent)}
+.alert.ok .alert-dot{background:var(--ok);box-shadow:0 0 0 5px color-mix(in srgb,var(--ok) 20%,transparent)}
+.alert.warn .alert-dot{background:var(--warn);box-shadow:0 0 0 5px color-mix(in srgb,var(--warn) 22%,transparent)}
+.alert.bad .alert-dot{background:var(--bad);box-shadow:0 0 0 5px color-mix(in srgb,var(--bad) 22%,transparent)}
+
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:700;margin-left:8px;vertical-align:middle}
+.tag.dup{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.tag.check{background:color-mix(in srgb,var(--accent-2) 16%,transparent);color:var(--accent-2)}
+.import-row{flex-direction:column;align-items:stretch}
+.import-row .pair{margin-top:4px}
+.big{font-size:64px;font-weight:800;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:10px 0}
+.auth{margin-top:16px}
+.hero{margin:14px 4px 6px}
+.hero h1{font-size:32px;letter-spacing:-.03em;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+@keyframes drop{from{opacity:0;translate:0 -28px;rotate:6deg}to{opacity:1;rotate:-2deg}}
+@keyframes sway{from{rotate:-2deg}to{rotate:2deg}}
+@keyframes rise{from{opacity:0;translate:0 14px}}
+::view-transition-new(root){animation:reveal .55s ease-in-out}
+::view-transition-old(root){animation:none}
+@keyframes reveal{from{clip-path:circle(0 at 82% 34px)}to{clip-path:circle(150% at 82% 34px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

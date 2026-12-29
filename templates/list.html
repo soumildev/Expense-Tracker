@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · {{ app_name }}{% endblock %}
+{% block content %}
+<a class="back" href="/">← Home</a>
+<div class="page-head">
+  <h2>{{ title }}</h2>
+</div>
+{% if search %}
+<form class="search" method="get" action="/search" role="search">
+  <input name="q" type="search" value="{{ q }}" placeholder="Search item or category" aria-label="Search expenses" {{ "autofocus" if not q }}>
+</form>
+{% endif %}
+{% for e in expenses %}
+<div class="row">
+  <div>
+    <b>{{ e.item }}</b>
+    <div class="muted small">{{ e.category }} · {{ e.date }} · {{ "Income" if e.kind == "income" else "Expense" }}</div>
+  </div>
+  <div class="right">
+    <b class="{{ 'pos' if e.kind == 'income' }}">{{ '+' if e.kind == 'income' }}{{ e.amount|money }}</b>
+    <div class="small">
+      {% if e.bill %}<a href="{{ url_for('bill', name=e.bill) }}">Bill</a> · {% endif %}
+      <a href="{{ url_for('home', edit=e.id, _anchor='form') }}">Edit</a>
+    </div>
+  </div>
+</div>
+{% else %}
+<p class="muted center">{{ empty }}</p>
+{% endfor %}
+{% endblock %}
